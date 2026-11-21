@@ -1,0 +1,4 @@
+dossier_*.json
+__pycache__/
+*.pyc
+.venv/
