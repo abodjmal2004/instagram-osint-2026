@@ -1,5 +1,11 @@
 # Instagram OSINT in 2026: why the old tools died, and what replaced them
 
+[![CI](https://github.com/abodjmal2004/instagram-osint-2026/actions/workflows/ci.yml/badge.svg)](https://github.com/abodjmal2004/instagram-osint-2026/actions/workflows/ci.yml)
+[![Python](https://img.shields.io/badge/Python-3.9+-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+> Field notes and a working script for Instagram profile OSINT in 2026 — what broke, what it costs, and the one approach that still returns data.
+
 I spent an evening trying to get a handful of the classic Instagram OSINT tools working again. Every single one failed the same way — and the reason turned out to be more interesting than the fix.
 
 ## What broke
@@ -85,6 +91,24 @@ A full profile dossier — profile, about, highlights, recent media, stories —
 
 For recurring work at scale I'd still self-host. But for "I need this data now and I don't want to maintain a scraping stack that breaks every three weeks", paying a fraction of a cent per call is the honest answer.
 
+## What's in here
+
+| File | What it is |
+| --- | --- |
+| `dossier.py` | A ~100-line script that pulls a profile, its "about this account" data, highlights, recent media, and stories into one JSON file. |
+| `README.md` | This article: the failure analysis, the billing traps, and the reasoning behind the approach. |
+| `requirements.txt` | The single client dependency. |
+| `ruff.toml` | Lint configuration used by CI. |
+
+The script is deliberately small: every endpoint goes through one `call()` helper that treats `{"state": false}` as a failure instead of a result, so a bad key or an empty balance is reported rather than silently swallowed.
+
+```text
+dossier.py                 # entry point: python dossier.py <username>
+requirements.txt           # hikerapi client
+ruff.toml                  # lint rules
+.github/workflows/ci.yml   # compile + lint on every push
+```
+
 ## Run it
 
 ```bash
@@ -98,3 +122,17 @@ Outputs `dossier_<username>.json`.
 ---
 
 *Not affiliated with any of the services mentioned — this is just what worked after everything else didn't.*
+
+---
+
+## Contributing
+
+If you found another endpoint that still works, a provider that is cheaper for your volume, or a failure mode I missed, open an issue — that is the whole point of writing this down. Pull requests that touch `dossier.py` should keep it dependency-light and keep the "4xx responses are billable" behaviour intact. See [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+Ideas that are easy to start with are labelled [`good first issue`](https://github.com/abodjmal2004/instagram-osint-2026/labels/good%20first%20issue).
+
+## License
+
+MIT — see [LICENSE](LICENSE). Copyright (c) 2026 Abd Alrahman Shohada.
+
+Use this only on accounts and data you have a lawful basis to collect. Not affiliated with Instagram, Meta, or any of the services mentioned.
