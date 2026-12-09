@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/banner.png" alt="instagram-osint-2026" width="100%"></p>
+
 # Instagram OSINT in 2026: why the old tools died, and what replaced them
 
 [![CI](https://github.com/abodjmal2004/instagram-osint-2026/actions/workflows/ci.yml/badge.svg)](https://github.com/abodjmal2004/instagram-osint-2026/actions/workflows/ci.yml)
